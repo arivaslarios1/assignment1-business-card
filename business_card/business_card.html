@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Angel Rivas Business Card</title>
+
+        <style>
+            body {
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+                background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+                font-family: Arial, Helvetica, sans-serif;
+                color: white;
+            }
+
+            h1 { 
+                margin: 0; 
+            }
+
+            .scene {
+                width: 650px;
+                height: 380px;
+                perspective: 1200px;
+            }
+
+            .card {
+                width: 100%;
+                height: 100%;
+                position: relative;
+                transform-style: preserve-3d;
+                transition: transform 0.8s ease;
+            }
+
+            .scene:hover .card {
+                transform: rotateY(180deg);
+            }
+
+            .card-face {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+                border-radius: 18px;
+                backface-visibility: hidden;
+                -webkit-backface-visibility: hidden;
+                overflow: hidden;
+                padding: 25px;
+                box-sizing: border-box;
+                text-align: center;
+
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                gap: 12px;
+
+                background: linear-gradient(135deg, #1e3c72, #2a5298);
+                box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+                border: 2px solid rgba(255,255,255,0.2);
+            }
+
+            .card-face::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: -75%;
+                width: 50%;
+                height: 100%;
+                background: linear-gradient(
+                    120deg,
+                    transparent,
+                    rgba(255,255,255,0.4),
+                    transparent
+                );
+                transform: skewX(-25deg);
+                transition: 0.7s;
+            }
+
+            .scene:hover .card-face::before {
+                left: 130%;
+            }
+
+            .front img {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid white;
+                margin: 0 auto;
+            }
+
+            .back {
+                transform: rotateY(180deg);
+            }
+
+            p { 
+                margin: 0; font-size: 18px; 
+            }
+
+            .small-text {
+                font-size: 14px;
+                opacity: 0.8;
+            }
+
+            a, button {
+                padding: 10px 18px;
+                border-radius: 8px;
+                border: none;
+                font-weight: bold;
+                text-decoration: none;
+                background: white;
+                color: #1e3c72;
+                transition: 0.3s;
+            }
+
+            a:hover, button:hover {
+                background: #00c6ff;
+                transform: translateY(-2px);
+                cursor: pointer;
+            }
+
+            a:focus, button:focus {
+                outline: 3px solid yellow;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <h1>Angel Rivas Business Card</h1>
+
+        <div class="scene">
+            <div class="card">
+
+                <!-- FRONT -->
+                <div class="card-face front">
+                    <img src="./images/profilePicture.jpg" alt="Profile Image">
+                    <h2>Angel Rivas</h2>
+                    <p>Web Developer</p>
+                    <a href="https://github.com/Angelriv-lar" target="_blank">GitHub</a>
+
+                    <div class="small-text">Hover to flip</div>
+                </div>
+
+                <!-- BACK -->
+                <div class="card-face back">
+                    <h2>About Me</h2>
+                    <p>Passionate web developer focused on modern, responsive websites.</p>
+                    <p>Email: arivaslarios1@toromail.csud.edu</p>
+                    <p>Phone: 123-456-7890</p>
+                    <button>Contact Me</button>
+                    <a href="https://linkedin.com/in/angel-rivas-ba0842382" target="_blank">LinkedIn</a>
+                </div>
+
+            </div>
+        </div>
+
+    </body>
+</html>
